@@ -67,3 +67,16 @@ Add `GEMINI_API_KEY`, `GOOGLE_MAPS_API_KEY`, and optionally `GEMINI_MODEL` under
 ## Current scope and limitations
 
 The backend scaffold now contains the first API workflow, but it is not yet deployed or connected to the frontend. Real API results will only be available after credentials are configured and the backend is running. The current frontend still uses sample data. Real-time opening hours, bookings, live weather, exchange rates, and guaranteed prices are not part of this MVP.
+
+
+## Deploy backend to Render
+
+The repository includes `render.yaml` for a Render Blueprint deployment.
+
+1. In Render, create a new **Blueprint** and select this GitHub repository.
+2. Render reads `render.yaml` and creates the `tripmate-api` web service.
+3. Enter the secret values for `GEMINI_API_KEY`, `GOOGLE_MAPS_API_KEY`, and `GOOGLE_MAPS_BROWSER_KEY` in the service environment.
+4. After deployment, open `https://YOUR-RENDER-SERVICE.onrender.com/health` and confirm the service responds.
+5. Replace the `API_BASE_URL` placeholder near the top of the script in `index.html` with the deployed Render service URL, then commit the change.
+
+Never commit API keys to this repository. The browser key is visible to website visitors by design, so restrict it by HTTP referrer to the GitHub Pages domain and restrict it to the Maps JavaScript API. Keep the server key restricted to Places API and Routes API.
