@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#10251f"><title>TripMate — AI 여행 계획 에이전트</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#17251f;--muted:#718078;--green:#174b3b;--lime:#c8f169;--paper:#f5f6f1;--line:#e4e9e2}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans","Noto Sans KR",sans-serif}.shell{max-width:1160px;margin:auto;padding:0 26px}header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:800;font-size:21px;letter-spacing:-1px}.mark{display:inline-grid;place-items:center;width:31px;height:31px;background:var(--green);color:var(--lime);border-radius:10px;margin-right:8px}.nav{font-size:12px;color:var(--muted)}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:55px 0 32px}.eyebrow{font-size:10px;letter-spacing:2px;color:#66836f;font-weight:800}.hero h1{font-size:clamp(38px,5vw,60px);line-height:1.12;letter-spacing:-2.7px;margin:15px 0}.hero h1 span{color:#6c9b55}.hero p{color:var(--muted);font-size:14px;line-height:1.8;max-width:520px}.visual{height:235px;border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(145deg,#c4dfcb,#e7e8c9 55%,#f3d4a7)}.sun{position:absolute;width:75px;height:75px;border-radius:50%;background:#f5d27d;right:17%;top:15%}.hill{position:absolute;bottom:-55px;border-radius:50% 50% 0 0}.h1{height:170px;width:115%;left:-8%;background:#477d66;transform:rotate(-7deg)}.h2{height:130px;width:85%;right:-10%;background:#285b4b;transform:rotate(8deg)}.water{position:absolute;bottom:0;height:35px;width:100%;background:#9ac9c2}.visual small{position:absolute;z-index:2;left:22px;top:20px;color:#244d3b;letter-spacing:1.5px;font-weight:700}.workspace{display:grid;grid-template-columns:320px 1fr;gap:18px;padding:14px 0 65px}.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px #173c2810}.form{padding:22px;height:max-content}.form h2{font-size:16px;margin:0 0 18px}.field{margin:14px 0}.field label{display:block;font-size:11px;color:#65736b;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fbfcfa;font:inherit;font-size:12px;color:var(--ink)}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);border-radius:30px;background:white;padding:7px 10px;font-size:10px;color:var(--muted);cursor:pointer}.chip.on{background:#eaf4e8;border-color:#8eb28b;color:#285b43;font-weight:700}.primary{width:100%;border:0;border-radius:11px;padding:13px;background:var(--green);color:white;font-weight:700;margin-top:10px;cursor:pointer}.note{font-size:9px;color:#9aa49c;text-align:center;line-height:1.6}.welcome{padding:18px 20px;background:#e9f0e6;border:1px solid #dce7d9;border-radius:16px;margin-bottom:14px}.welcome b{font-size:13px}.welcome p{font-size:10px;color:var(--muted);margin:5px 0 0}.empty{text-align:center;padding:62px 20px;color:#87938b}.empty b{display:block;color:#4a5b50;font-size:14px;margin:8px}.empty p{font-size:11px;line-height:1.7}.results{display:none}.results.show{display:block}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}.metric{padding:15px;background:white;border:1px solid var(--line);border-radius:13px}.metric small{display:block;color:#849087;font-size:9px;margin-bottom:7px}.metric strong{font-size:19px;letter-spacing:-.6px}.card{padding:19px;margin-bottom:13px}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.cardhead h3{font-size:14px;margin:0}.cardhead span{font-size:9px;color:#87938b}.tabs{display:flex;gap:6px;margin-bottom:15px}.tab{padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:white;font-size:10px;cursor:pointer}.tab.active{background:var(--green);color:white}.stop{display:grid;grid-template-columns:48px 1fr auto;gap:10px;padding:0 0 16px}.time{font-size:10px;color:#65806e;font-weight:700}.place b{font-size:11px}.place small{display:block;color:#89958d;font-size:9px;margin-top:4px}.tag{font-size:9px;color:#68816d;background:#f1f5ef;border-radius:6px;padding:5px 7px;height:max-content}.budgetrow{display:flex;justify-content:space-between;font-size:10px;margin:12px 0 6px}.bar{height:6px;background:#edf1eb;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#83a96e}.total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:13px;margin-top:14px;font-weight:700}.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.check{padding:11px;border:1px solid var(--line);border-radius:10px;font-size:10px}.ok{color:#4d8257}.warn{color:#bd7139}.log{margin-top:12px;padding:14px;border-radius:12px;background:#172b23;color:#c9ddce;font:10px/1.9 monospace}.log div:before{content:"› ";color:var(--lime)}.replan{display:flex;gap:8px;margin-top:10px}.replan input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;font-size:10px}.replan button{border:0;border-radius:9px;padding:0 12px;background:#eaf2e8;color:#315e43;font-size:10px;font-weight:700;cursor:pointer}.footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#97a198;font-size:9px;display:flex;justify-content:space-between}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,70px);opacity:0;background:#172b23;color:white;padding:11px 16px;border-radius:10px;font-size:11px;transition:.25s}.toast.show{transform:translate(-50%,0);opacity:1}@media(max-width:850px){.hero{grid-template-columns:1fr}.visual{height:180px}.workspace{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.shell{padding:0 15px}.hero{padding-top:35px}.hero h1{font-size:42px}.metrics{gap:6px}.metric{padding:12px}.metric strong{font-size:17px}.card{padding:15px}.checks{grid-template-columns:1fr}.footer{display:block;line-height:2}}
+:root{--ink:#17251f;--muted:#718078;--green:#174b3b;--lime:#c8f169;--paper:#f5f6f1;--line:#e4e9e2}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans","Noto Sans KR",sans-serif}.shell{max-width:1160px;margin:auto;padding:0 26px}header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:800;font-size:21px;letter-spacing:-1px}.mark{display:inline-grid;place-items:center;width:31px;height:31px;background:var(--green);color:var(--lime);border-radius:10px;margin-right:8px}.nav{font-size:12px;color:var(--muted)}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:55px 0 32px}.eyebrow{font-size:10px;letter-spacing:2px;color:#66836f;font-weight:800}.hero h1{font-size:clamp(38px,5vw,60px);line-height:1.12;letter-spacing:-2.7px;margin:15px 0}.hero h1 span{color:#6c9b55}.hero p{color:var(--muted);font-size:14px;line-height:1.8;max-width:520px}.visual{height:235px;border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(145deg,#c4dfcb,#e7e8c9 55%,#f3d4a7)}.sun{position:absolute;width:75px;height:75px;border-radius:50%;background:#f5d27d;right:17%;top:15%}.hill{position:absolute;bottom:-55px;border-radius:50% 50% 0 0}.h1{height:170px;width:115%;left:-8%;background:#477d66;transform:rotate(-7deg)}.h2{height:130px;width:85%;right:-10%;background:#285b4b;transform:rotate(8deg)}.water{position:absolute;bottom:0;height:35px;width:100%;background:#9ac9c2}.visual small{position:absolute;z-index:2;left:22px;top:20px;color:#244d3b;letter-spacing:1.5px;font-weight:700}.workspace{display:grid;grid-template-columns:320px 1fr;gap:18px;padding:14px 0 65px}.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px #173c2810}.form{padding:22px;height:max-content}.form h2{font-size:16px;margin:0 0 18px}.field{margin:14px 0}.field label{display:block;font-size:11px;color:#65736b;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fbfcfa;font:inherit;font-size:12px;color:var(--ink)}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);border-radius:30px;background:white;padding:7px 10px;font-size:10px;color:var(--muted);cursor:pointer}.chip.on{background:#eaf4e8;border-color:#8eb28b;color:#285b43;font-weight:700}.primary{width:100%;border:0;border-radius:11px;padding:13px;background:var(--green);color:white;font-weight:700;margin-top:10px;cursor:pointer}.note{font-size:9px;color:#9aa49c;text-align:center;line-height:1.6}.welcome{padding:18px 20px;background:#e9f0e6;border:1px solid #dce7d9;border-radius:16px;margin-bottom:14px}.welcome b{font-size:13px}.welcome p{font-size:10px;color:var(--muted);margin:5px 0 0}.empty{text-align:center;padding:62px 20px;color:#87938b}.empty b{display:block;color:#4a5b50;font-size:14px;margin:8px}.empty p{font-size:11px;line-height:1.7}.results{display:none}.results.show{display:block}.mapbox{height:360px;border-radius:13px;overflow:hidden;background:#edf2eb;display:grid;place-items:center;color:#758379;font-size:12px}.mapbox #map{width:100%;height:100%}.summary{font-size:12px;line-height:1.8;color:#66766b;margin-bottom:12px}.error{padding:12px;border-radius:10px;background:#fff0eb;color:#a3482d;font-size:11px;line-height:1.6;margin-bottom:12px}.loading{opacity:.65;pointer-events:none}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}.metric{padding:15px;background:white;border:1px solid var(--line);border-radius:13px}.metric small{display:block;color:#849087;font-size:9px;margin-bottom:7px}.metric strong{font-size:19px;letter-spacing:-.6px}.card{padding:19px;margin-bottom:13px}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.cardhead h3{font-size:14px;margin:0}.cardhead span{font-size:9px;color:#87938b}.tabs{display:flex;gap:6px;margin-bottom:15px}.tab{padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:white;font-size:10px;cursor:pointer}.tab.active{background:var(--green);color:white}.stop{display:grid;grid-template-columns:48px 1fr auto;gap:10px;padding:0 0 16px}.time{font-size:10px;color:#65806e;font-weight:700}.place b{font-size:11px}.place small{display:block;color:#89958d;font-size:9px;margin-top:4px}.tag{font-size:9px;color:#68816d;background:#f1f5ef;border-radius:6px;padding:5px 7px;height:max-content}.budgetrow{display:flex;justify-content:space-between;font-size:10px;margin:12px 0 6px}.bar{height:6px;background:#edf1eb;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#83a96e}.total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:13px;margin-top:14px;font-weight:700}.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.check{padding:11px;border:1px solid var(--line);border-radius:10px;font-size:10px}.ok{color:#4d8257}.warn{color:#bd7139}.log{margin-top:12px;padding:14px;border-radius:12px;background:#172b23;color:#c9ddce;font:10px/1.9 monospace}.log div:before{content:"› ";color:var(--lime)}.replan{display:flex;gap:8px;margin-top:10px}.replan input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;font-size:10px}.replan button{border:0;border-radius:9px;padding:0 12px;background:#eaf2e8;color:#315e43;font-size:10px;font-weight:700;cursor:pointer}.footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#97a198;font-size:9px;display:flex;justify-content:space-between}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,70px);opacity:0;background:#172b23;color:white;padding:11px 16px;border-radius:10px;font-size:11px;transition:.25s}.toast.show{transform:translate(-50%,0);opacity:1}@media(max-width:850px){.hero{grid-template-columns:1fr}.visual{height:180px}.workspace{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.shell{padding:0 15px}.hero{padding-top:35px}.hero h1{font-size:42px}.metrics{gap:6px}.metric{padding:12px}.metric strong{font-size:17px}.card{padding:15px}.checks{grid-template-columns:1fr}.footer{display:block;line-height:2}}
 </style></head>
 <body><div class="shell">
 <header><div class="brand"><span class="mark">✳</span>tripmate</div><div class="nav">AI TRAVEL PLANNER　●</div></header>
@@ -13,35 +13,118 @@
 <main class="workspace" id="planner"><aside class="panel form"><h2>여행 조건 입력</h2>
 <div class="field"><label>여행지</label><select id="destination"><option>부산</option><option>제주</option></select></div>
 <div class="field"><label>출발일</label><input id="date" type="date"></div>
-<div class="twocol"><div class="field"><label>여행 기간</label><select id="days"><option value="2">2일</option><option value="3" selected>3일</option><option value="4">4일</option></select></div><div class="field"><label>인원</label><select id="people"><option value="1">1명</option><option value="2" selected>2명</option><option value="3">3명</option><option value="4">4명</option></select></div></div>
+<div class="twocol"><div class="field"><label>여행 기간</label><select id="days"><option value="2">2일</option><option value="3" selected>3일</option><option value="4">4일</option></select></div><div class="field"><label>인원</label><select id="people"><option value="1">1명</option><option value="2" selected>2명</option><option value="3">3명</option><option value="4">4명</option></select></div></div>\n<div class="field"><label>이동 수단</label><select id="travelMode"><option value="TRANSIT" selected>대중교통</option><option value="DRIVE">자동차</option><option value="WALK">도보</option><option value="BICYCLE">자전거</option></select></div>
 <div class="field"><label>총 예산 (원)</label><input id="budget" type="number" value="300000" min="50000" step="10000"></div>
 <div class="field"><label>여행 취향</label><div class="chips"><button class="chip on">바다</button><button class="chip">자연</button><button class="chip">문화·예술</button><button class="chip">카페</button><button class="chip">맛집</button><button class="chip">휴식</button></div></div>
 <div class="field"><label>추가 요청 (선택)</label><input id="extra" placeholder="예: 대중교통 위주, 여유로운 일정"></div>
 <button class="primary" id="generate">✦ AI 여행 일정 만들기</button><p class="note">시연용 데이터 기반 프로토타입 · 실제 예약 및 실시간 정보 조회는 제공하지 않습니다.</p></aside>
 <section><div class="welcome"><b>당신의 다음 여행을 준비할게요.</b><p>조건을 입력하고 여행 계획을 생성해 보세요.</p></div>
 <div class="empty" id="empty"><div style="font-size:28px">⌁</div><b>아직 만들어진 일정이 없어요.</b><p>여행 조건을 입력하면 일정 구성, 예산 계산,<br>검증 리포트를 확인할 수 있습니다.</p></div>
-<div class="results" id="results"><div class="metrics"><div class="metric"><small>예상 총 비용</small><strong id="total">₩0</strong></div><div class="metric"><small>여행 기간</small><strong id="period">3일</strong></div><div class="metric"><small>방문 장소</small><strong id="count">9곳</strong></div><div class="metric"><small>총 이동 시간</small><strong id="move">84분</strong></div></div>
+<div class="results" id="results"><div id="apiError"></div><div class="summary" id="summary"></div><div class="panel card"><div class="cardhead"><h3>여행 지도</h3><span>GOOGLE MAPS</span></div><div class="mapbox" id="mapbox">일정 생성 후 실제 장소가 지도에 표시됩니다.</div></div><div class="metrics"><div class="metric"><small>입력 예산</small><strong id="total">₩0</strong></div><div class="metric"><small>여행 기간</small><strong id="period">3일</strong></div><div class="metric"><small>방문 장소</small><strong id="count">9곳</strong></div><div class="metric"><small>총 이동 시간</small><strong id="move">84분</strong></div></div>
 <div class="panel card"><div class="cardhead"><h3>여행 일정</h3><span id="caption">BUSAN · 2 NIGHTS 3 DAYS</span></div><div class="tabs" id="tabs"></div><div id="timeline"></div></div>
-<div class="panel card"><div class="cardhead"><h3>예산 분석</h3><span id="budgetCaption">총 예산 대비 예상 지출</span></div><div id="bars"></div><div class="total"><span>예상 지출 합계</span><span id="sum">₩0</span></div></div>
+<div class="panel card"><div class="cardhead"><h3>예산 안내</h3><span id="budgetCaption">실제 지출은 현장 확인 필요</span></div><p class="summary" id="costNote">장소별 입장료·식비·숙박비는 확인되지 않은 값으로 임의 계산하지 않습니다. 예약 전 실제 가격을 확인해 주세요.</p></div>
 <div class="panel card"><div class="cardhead"><h3>에이전트 검증 리포트</h3><span>PLAN VALIDATION</span></div><div class="checks" id="checks"></div><div class="log" id="log"></div><div class="replan"><input id="change" placeholder="예: 둘째 날 실내 위주로 바꿔줘"><button id="replan">일정 재계획 ↗</button></div></div>
 </div></section></main>
 <footer class="footer"><span>© 2026 TRIPMATE · AI-POWERED TRAVEL PLANNER</span><span>Plan less. Experience more.</span></footer></div><div class="toast" id="toast"></div>
 <script>
-const $=id=>document.getElementById(id),fmt=n=>'₩'+Math.round(n).toLocaleString('ko-KR');
-const sample={부산:[
-[{t:'09:30',n:'해운대 해변',d:'바다 · 산책과 해안 풍경',c:0},{t:'11:30',n:'해리단길',d:'카페 · 골목 탐방과 브런치',c:18000},{t:'14:00',n:'광안리 해변',d:'바다 · 해변 산책',c:0},{t:'18:00',n:'광안리 로컬 식당',d:'맛집 · 저녁 식사',c:32000}],
-[{t:'10:00',n:'흰여울문화마을',d:'문화 · 바다를 따라 걷는 마을',c:0},{t:'12:30',n:'남포동 먹거리 골목',d:'맛집 · 지역 음식 탐방',c:26000},{t:'15:00',n:'국제시장',d:'문화 · 시장과 골목',c:12000},{t:'18:00',n:'자갈치시장',d:'맛집 · 해산물 저녁',c:42000}],
-[{t:'10:00',n:'오륙도 스카이워크',d:'바다 · 해안 전망',c:0},{t:'12:00',n:'전포 카페거리',d:'카페 · 커피와 디저트',c:16000},{t:'14:30',n:'시민공원',d:'휴식 · 도심 속 산책',c:0}]],
-제주:[
-[{t:'09:30',n:'협재해변',d:'바다 · 에메랄드빛 해안',c:0},{t:'12:00',n:'한림 로컬 식당',d:'맛집 · 제주 향토 음식',c:30000},{t:'14:00',n:'한림공원',d:'자연 · 정원과 산책',c:26000}],
-[{t:'09:00',n:'성산일출봉',d:'자연 · 화산 지형 탐방',c:10000},{t:'12:00',n:'성산 로컬 식당',d:'맛집 · 해산물',c:32000},{t:'15:00',n:'섭지코지',d:'바다 · 해안 산책',c:0}],
-[{t:'10:00',n:'동문시장',d:'맛집 · 지역 먹거리',c:22000},{t:'13:00',n:'함덕해변',d:'바다 · 해변 휴식',c:0}]]};
-let days=[],day=0,budget=300000,total=0;
-function notify(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
-function render(){const d=+$('days').value,p=+$('people').value,dest=$('destination').value;budget=+$('budget').value||300000;days=JSON.parse(JSON.stringify(sample[dest]));while(days.length<d)days.push([{t:'10:00',n:'지역 산책 코스',d:'자유 일정 · 주변 탐방',c:0},{t:'13:00',n:'로컬 맛집',d:'맛집 · 점심 식사',c:26000}]);days=days.slice(0,d);const meals=days.flat().reduce((s,x)=>s+x.c,0)*p,lodge=(d-1)*75000,transport=d*18000,ticket=days.flat().filter(x=>x.c>0).length*4000*p;total=meals+lodge+transport+ticket;day=0;$('empty').style.display='none';$('results').classList.add('show');$('total').textContent=fmt(total);$('period').textContent=d+'일';$('count').textContent=days.flat().length+'곳';$('move').textContent=d*28+'분';$('caption').textContent=dest.toUpperCase()+' · '+(d-1)+' NIGHTS '+d+' DAYS';$('budgetCaption').textContent='총 예산 '+fmt(budget);$('sum').textContent=fmt(total);$('bars').innerHTML=[['식비',meals],['숙박비',lodge],['교통비',transport],['관광·체험',ticket]].map(([n,v])=>'<div class="budgetrow"><span>'+n+'</span><b>'+fmt(v)+'</b></div><div class="bar"><i style="width:'+Math.min(100,v/Math.max(1,budget)*100)+'%"></i></div>').join('');$('checks').innerHTML=[['예산 범위',total<=budget?'예산 내':'예산 조정 필요',total<=budget],['일정 구성','일자별 일정 생성',true],['이동 동선','개념 경로 구성',true],['운영시간','실시간 확인 필요',false]].map(([a,b,ok])=>'<div class="check"><b class="'+(ok?'ok':'warn')+'">'+(ok?'✓':'!')+'</b> '+a+'<br><small>'+b+'</small></div>').join('');$('log').innerHTML=['사용자 조건 분석 완료','여행지 후보 데이터 탐색 완료','날짜별 방문 일정 구성 완료','예산 및 제약 조건 검증 완료','일정 초안 생성 완료'].map(x=>'<div>'+x+'</div>').join('')+(total>budget?'<div style="color:#f4b77c">! 예산 초과 가능성: 비용 절감 옵션을 검토하세요.</div>':'');draw();notify('여행 일정 초안이 완성됐어요.')}
-function draw(){$('tabs').innerHTML=days.map((_,i)=>'<button class="tab '+(i===day?'active':'')+'" data-day="'+i+'">DAY 0'+(i+1)+'</button>').join('');document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{day=+b.dataset.day;draw()});$('timeline').innerHTML=days[day].map(x=>'<div class="stop"><div class="time">'+x.t+'</div><div class="place"><b>'+x.n+'</b><small>'+x.d+'</small></div><span class="tag">'+(x.c?'예상 '+fmt(x.c):'자유 방문')+'</span></div>').join('')}
-$('generate').onclick=render;
-$('replan').onclick=()=>{if(!$('results').classList.contains('show'))return notify('먼저 여행 일정을 생성해 주세요.');const q=$('change').value;if(!q)return notify('변경 요청을 입력해 주세요.');if(/실내|비|비오는/.test(q)){days[Math.min(1,days.length-1)]=[{t:'10:00',n:'실내 전시 공간',d:'문화 · 실내 관람',c:12000},{t:'13:00',n:'복합문화공간 카페',d:'카페 · 실내 휴식',c:18000},{t:'15:30',n:'로컬 맛집',d:'맛집 · 여유로운 식사',c:28000}]}else{days[0][0].d='사용자 변경 요청 반영 · 일정 조정'}draw();$('log').innerHTML+='<div>사용자 변경 요청 분석 및 재계획 완료</div>';notify('변경 요청을 반영했어요.')};
-const dt=new Date();dt.setDate(dt.getDate()+7);$('date').value=dt.toISOString().slice(0,10);
-</script></body></html>
+const $=id=>document.getElementById(id);
+const API_BASE_URL=(window.TRIPMATE_API_URL||"https://YOUR-RENDER-SERVICE.onrender.com").replace(/\/$/,"");
+let currentRequest=null,currentPlan=null,currentDay=0,mapInstance=null,markers=[],routeLines=[];
+const fmt=n=>"₩"+Math.round(n).toLocaleString("ko-KR");
+function esc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function notify(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2300);}
+function showError(message){$("apiError").innerHTML='<div class="error">'+esc(message)+'</div>';}
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
+function collectRequest(extraOverride){
+ const interests=[...document.querySelectorAll(".chip.on")].map(x=>x.textContent.trim());
+ return {destination:$("destination").value,start_date:$("date").value,days:Number($("days").value),people:Number($("people").value),budget:Number($("budget").value),interests,extra_request:extraOverride??$("extra").value,travel_mode:$("travelMode").value};
+}
+async function requestPlan(payload){
+ if(!payload.start_date)return showError("출발일을 선택해 주세요.");
+ if(!payload.budget||payload.budget<1)return showError("예산을 올바르게 입력해 주세요.");
+ $("apiError").innerHTML="";
+ $("generate").disabled=true;$("generate").textContent="일정을 구성하고 있어요…";
+ $("planner").classList.add("loading");
+ try{
+  const response=await fetch(API_BASE_URL+"/api/plan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.detail||"서버에서 일정을 생성하지 못했습니다.");
+  currentRequest=payload;currentPlan=data;currentDay=0;
+  renderPlan(data,payload);
+  $("empty").style.display="none";$("results").classList.add("show");
+  notify("실제 장소 기반 여행 일정이 생성됐어요.");
+ }catch(err){showError("일정 생성 실패: "+err.message+(API_BASE_URL.includes("YOUR-RENDER-SERVICE")?" · 백엔드 배포 후 index.html의 API 주소를 Render 주소로 바꿔야 합니다.":""));}
+ finally{$("planner").classList.remove("loading");$("generate").disabled=false;$("generate").textContent="✦ AI 여행 일정 만들기";}
+}
+function renderPlan(data,request){
+ const days=data.days||[],stops=days.flatMap(d=>d.stops||[]);
+ const route=data.routes||{},minutes=Math.round((route.total_duration_seconds||0)/60);
+ $("summary").textContent=data.summary||"AI가 실제 장소 후보를 바탕으로 일정을 구성했습니다.";
+ $("total").textContent=fmt(request.budget);$("period").textContent=request.days+"일";
+ $("count").textContent=stops.length+"곳";$("move").textContent=minutes?minutes+"분":"확인 불가";
+ $("caption").textContent=request.destination.toUpperCase()+" · "+request.days+" DAYS";
+ $("budgetCaption").textContent="입력 예산 "+fmt(request.budget);
+ $("costNote").textContent="이번 MVP는 실제 장소와 이동 경로를 제공합니다. 장소별 입장료·식비·숙박비는 검증된 가격 데이터가 아니므로 총지출로 계산하지 않습니다. 방문 전 운영시간과 가격을 확인해 주세요.";
+ $("tabs").innerHTML=days.map((d,i)=>'<button class="tab '+(i===currentDay?"active":"")+'" data-day="'+i+'">DAY '+String(d.day||i+1).padStart(2,"0")+'</button>').join("");
+ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{currentDay=Number(b.dataset.day);renderDay();});
+ renderDay();renderChecks(data,request);
+ loadMap(data);
+}
+function renderDay(){
+ const day=(currentPlan.days||[])[currentDay]||{},stops=day.stops||[];
+ $("timeline").innerHTML='<p class="summary">'+esc(day.theme||"오늘의 추천 일정")+'</p>'+stops.map((s,i)=>{
+  const p=s.place||{};
+  return '<div class="stop"><div class="time">'+esc(s.start_time||"시간 미정")+'</div><div class="place"><b>'+esc(p.name||"장소")+'</b><small>'+esc(p.address||s.reason||"")+'</small><small>'+esc(s.reason||"")+' · 약 '+esc(s.duration_minutes||60)+'분</small>'+(p.google_maps_url?'<small><a href="'+esc(p.google_maps_url)+'" target="_blank" rel="noopener">Google 지도에서 보기 ↗</a></small>':"")+'</div><span class="tag">#'+(i+1)+'</span></div>';
+ }).join("")||'<p class="summary">해당 날짜에 배치된 장소가 없습니다.</p>';
+}
+function renderChecks(data,request){
+ const routes=data.routes||{},legs=routes.legs||[];
+ const checks=[["실제 장소 검색",(data.candidate_count||0)+"개 후보 확보",true],["장소 ID 검증","검색 후보 내 장소만 사용",true],["이동 경로",legs.length+"개 구간 계산",legs.length>0],["예산 검증","실제 가격 데이터 연동 전",false]];
+ $("checks").innerHTML=checks.map(([a,b,ok])=>'<div class="check"><b class="'+(ok?"ok":"warn")+'">'+(ok?"✓":"!")+'</b> '+a+'<br><small>'+esc(b)+'</small></div>').join("");
+ const log=["Google Places 실제 장소 검색 완료","Gemini 날짜별 일정 구성 완료","후보 장소 ID 일치 여부 확인 완료",legs.length+"개 이동 구간 경로 조회","운영시간·가격 정보는 현장 확인 필요"];
+ $("log").innerHTML=log.map(x=>'<div>'+esc(x)+'</div>').join("")+'<div>'+esc(data.disclaimer||"")+'</div>';
+}
+async function loadMap(data){
+ const box=$("mapbox");
+ markers.forEach(m=>m.setMap(null));markers=[];routeLines.forEach(x=>x.setMap(null));routeLines=[];
+ const places=(data.days||[]).flatMap(d=>(d.stops||[]).map(s=>s.place).filter(Boolean));
+ const coords=places.map(p=>p.location).filter(p=>p&&Number.isFinite(p.latitude)&&Number.isFinite(p.longitude));
+ if(!coords.length){box.textContent="지도에 표시할 좌표가 없습니다.";return;}
+ try{
+  const configRes=await fetch(API_BASE_URL+"/api/config");
+  const config=await configRes.json();
+  if(!config.google_maps_browser_key)throw new Error("브라우저 지도 키가 설정되지 않았습니다.");
+  if(!window.google?.maps){
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src="https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(config.google_maps_browser_key)+"&libraries=geometry&language=ko&region=KR";
+    script.async=true;script.onload=resolve;script.onerror=()=>reject(new Error("Google Maps 로딩 실패"));
+    document.head.appendChild(script);
+   });
+  }
+  box.innerHTML='<div id="map" style="width:100%;height:100%"></div>';
+  const center={lat:coords.reduce((s,p)=>s+p.latitude,0)/coords.length,lng:coords.reduce((s,p)=>s+p.longitude,0)/coords.length};
+  mapInstance=new google.maps.Map(document.getElementById("map"),{center,zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:true});
+  const bounds=new google.maps.LatLngBounds();
+  places.forEach((p,i)=>{
+   const pos={lat:p.location.latitude,lng:p.location.longitude};bounds.extend(pos);
+   const marker=new google.maps.Marker({position:pos,map:mapInstance,label:String(i+1),title:p.name||"여행 장소"});
+   const info=new google.maps.InfoWindow({content:"<strong>"+esc(p.name||"여행 장소")+"</strong><br>"+esc(p.address||"")});
+   marker.addListener("click",()=>info.open({anchor:marker,map:mapInstance}));markers.push(marker);
+  });
+  (data.routes?.legs||[]).forEach(leg=>{
+   if(!leg.polyline)return;
+   const path=google.maps.geometry.encoding.decodePath(leg.polyline);
+   const line=new google.maps.Polyline({path,map:mapInstance,strokeColor:"#174b3b",strokeOpacity:.8,strokeWeight:4});routeLines.push(line);
+  });
+  if(coords.length>1)mapInstance.fitBounds(bounds);
+ }catch(err){box.textContent="지도 표시를 사용할 수 없습니다: "+err.message;}
+}
+$("generate").onclick=()=>requestPlan(collectRequest());
+$("replan").onclick=()=>{
+ if(!currentRequest)return notify("먼저 여행 일정을 생성해 주세요.");
+ const q=$("change").value.trim();if(!q)return notify("변경 요청을 입력해 주세요.");
+ requestPlan({...currentRequest,extra_request:(currentRequest.extra_request?currentRequest.extra_request+" / ":"")+q});
+};
+const dt=new Date();dt.setDate(dt.getDate()+7);$("date").value=dt.toISOString().slice(0,10);
+</script>></body></html>
