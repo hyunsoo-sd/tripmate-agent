@@ -39,7 +39,8 @@ pip install -r backend/requirements.txt
 Copy `.env.example` to `.env` and set:
 
 - `GEMINI_API_KEY`
-- `GOOGLE_MAPS_API_KEY`
+- `GOOGLE_MAPS_API_KEY` (server-side Places/Routes requests)
+- `GOOGLE_MAPS_BROWSER_KEY` (Maps JavaScript API; safe to expose only as a browser key with referrer restrictions)
 - `GEMINI_MODEL=gemini-3.8-flash` (optional override)
 
 Never commit `.env` or paste API keys into public source code.
