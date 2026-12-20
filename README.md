@@ -2,7 +2,7 @@
 
 TripMate는 사용자의 여행 목적지, 일정, 인원, 예산, 관심사 등을 바탕으로 실제 장소 검색부터 AI 기반 여행 일정 생성, 이동 경로 분석까지 지원하는 웹 기반 여행 계획 에이전트입니다. Google Places API와 Routes API를 통해 실제 장소 및 이동 정보를 확보하고, Google Gemini API를 활용해 사용자 조건에 맞는 날짜별 여행 코스를 구성합니다.
 
-![TripMate 서비스 대표 화면](부산 해안의 트립메이트 노을 여행지도.png)
+[![TripMate 서비스 대표 화면](부산 해안의 트립메이트 노을 여행지도.png)](https://github.com/hyunsoo-sd/tripmate-agent/blob/main/%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%95%88%EC%9D%98%20%ED%8A%B8%EB%A6%BD%EB%A9%94%EC%9D%B4%ED%8A%B8%20%EB%85%B8%EC%9D%84%20%EC%97%AC%ED%96%89%EC%A7%80%EB%8F%84.png)
 
 ---
 
