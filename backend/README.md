@@ -10,7 +10,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Copy the repository root `.env.example` to `.env` and fill in `GEMINI_API_KEY` and `GOOGLE_MAPS_API_KEY`. Never commit `.env`.
+Copy the repository root `.env.example` to `.env` and fill in `GEMINI_API_KEY`, `GOOGLE_MAPS_API_KEY`, and `GOOGLE_MAPS_BROWSER_KEY`. For a Maps Demo Key prototype, the same demo key can be used for both Maps variables. For a standard production project, create separate browser and server keys with appropriate restrictions. Never commit `.env`.
 
 Run from the repository root:
 
