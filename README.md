@@ -1,22 +1,68 @@
 # TripMate — AI 기반 국내·해외 통합 여행 계획 에이전트
 
-TripMate는 여행 조건을 입력하면 날짜별 일정 초안을 구성하고, 예상 비용을 계산하며, 제약 조건을 점검하는 여행 계획 에이전트의 시연용 웹 프로토타입입니다.
+TripMate는 사용자의 여행 조건을 이해하고 실제 장소 후보와 이동 경로를 바탕으로 일정을 구성하는 AI 여행 계획 에이전트 MVP입니다.
 
-## 실행
-GitHub Pages 주소에 접속하거나 `index.html`을 브라우저에서 열면 됩니다.
+## Repository structure
 
-## GitHub Pages 배포
-1. 저장소의 **Settings → Pages**로 이동합니다.
-2. **Deploy from a branch**를 선택합니다.
-3. Branch는 `main`, 폴더는 `/(root)`로 지정하고 Save를 누릅니다.
-4. 배포가 완료되면 `https://hyunsoo-sd.github.io/tripmate-agent/`에서 확인합니다.
+- `index.html`: GitHub Pages 프론트엔드 (기존 정적 데모)
+- `backend/main.py`: FastAPI 백엔드
+- `backend/requirements.txt`: Python 의존성
+- `.env.example`: 로컬 환경변수 템플릿 (실제 비밀키는 저장하지 않음)
 
-## 주요 기능
-- 여행지, 기간, 인원, 예산 및 취향 입력
-- 부산·제주 예시 데이터 기반 날짜별 일정 생성
-- 식비·숙박비·교통비·관광비 추정 및 예산 비교
-- 일정 조건 검증 리포트
-- 사용자 변경 요청에 따른 재계획 시연
+## MVP architecture
 
-## 구현 범위 및 한계
-현재 웹사이트는 브라우저에서 동작하는 시연용 프로토타입입니다. 예시 장소 데이터와 단순 비용 산식으로 일정을 구성하며, 실시간 운영시간·교통 경로·날씨·환율·예약 가능 여부를 조회하지 않습니다. 외부 생성형 AI API, LangGraph, 지도 및 공공 관광 API와의 실서비스 연동은 포함되어 있지 않습니다. 실제 서비스로 확장하려면 서버 측 에이전트 및 API 연동이 필요합니다.
+1. Browser UI sends the user's trip request to FastAPI.
+2. FastAPI searches real candidates using Google Places API (New).
+3. Gemini 3.8 Flash selects and arranges only the returned place candidates.
+4. FastAPI calculates consecutive legs using Google Routes API.
+5. The API returns itinerary, place coordinates, and route polylines to the browser.
+
+## Frontend
+
+The existing GitHub Pages site remains available at:
+
+https://hyunsoo-sd.github.io/tripmate-agent/
+
+The current page is still the original demo UI. The next implementation step is connecting its form and results view to the new backend API and rendering a live Google map.
+
+## Backend local setup
+
+From the repository root:
+
+```bash
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r backend/requirements.txt
+```
+
+Copy `.env.example` to `.env` and set:
+
+- `GEMINI_API_KEY`
+- `GOOGLE_MAPS_API_KEY`
+- `GEMINI_MODEL=gemini-3.8-flash` (optional override)
+
+Never commit `.env` or paste API keys into public source code.
+
+Run from the repository root:
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+- Health: http://127.0.0.1:8000/health
+- Interactive API docs: http://127.0.0.1:8000/docs
+
+## Deploy backend
+
+For a Render Web Service, connect this repository and configure:
+
+- Root Directory: `backend`
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+
+Add `GEMINI_API_KEY`, `GOOGLE_MAPS_API_KEY`, and optionally `GEMINI_MODEL` under the service's Environment settings.
+
+## Current scope and limitations
+
+The backend scaffold now contains the first API workflow, but it is not yet deployed or connected to the frontend. Real API results will only be available after credentials are configured and the backend is running. The current frontend still uses sample data. Real-time opening hours, bookings, live weather, exchange rates, and guaranteed prices are not part of this MVP.
