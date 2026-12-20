@@ -193,23 +193,25 @@ async def create_plan(request: PlanRequest):
 추가 요청: {request.extra_request or "없음"}
 각 장소별 체류 시간은 45~150분 사이로 설정하세요.
 장소별 비용은 임의로 단정하지 말고 reason에 비용 불확실성을 반영하세요.
-JSON 스키마에 맞춰 summary와 days를 반환하세요.
+summary와 days를 구성하고, 각 stop에는 place_id, start_time, duration_minutes, reason을 포함하세요.
 
 후보 장소:
 {json.dumps(candidates, ensure_ascii=False)}
 """
     try:
         client = genai.Client(api_key=GEMINI_API_KEY)
-        interaction = client.interactions.create(
-            model=GEMINI_MODEL,
-            input=prompt,
-            response_format={
-                "type": "text",
-                "mime_type": "application/json",
-                "schema": PLAN_SCHEMA,
-            },
-        )
-        plan = json.loads(interaction.output_text)
+        async with client.aio as async_client:
+            response = await async_client.models.generate_content(
+                model=GEMINI_MODEL,
+                contents=prompt,
+                config={
+                    "response_mime_type": "application/json",
+                    "response_json_schema": PLAN_SCHEMA,
+                },
+            )
+        if not response.text:
+            raise ValueError("Gemini returned an empty response.")
+        plan = json.loads(response.text)
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"Gemini API 처리 중 오류가 발생했습니다: {str(exc)[:300]}")
 
