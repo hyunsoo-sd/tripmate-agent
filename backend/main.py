@@ -16,6 +16,7 @@ load_dotenv()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY", "")
+GOOGLE_MAPS_BROWSER_KEY = os.getenv("GOOGLE_MAPS_BROWSER_KEY", "")
 
 app = FastAPI(title="TripMate API", version="0.1.0")
 
@@ -132,6 +133,12 @@ async def compute_route(origin: dict[str, Any], destination: dict[str, Any], mod
         "distance_meters": route.get("distanceMeters"),
         "polyline": route.get("polyline", {}).get("encodedPolyline"),
     }
+
+
+@app.get("/api/config")
+async def public_config():
+    # This key is intended for browser use; restrict it to the GitHub Pages referrer in production.
+    return {"google_maps_browser_key": GOOGLE_MAPS_BROWSER_KEY}
 
 
 @app.get("/health")
