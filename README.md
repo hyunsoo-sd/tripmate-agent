@@ -1,82 +1,184 @@
-# TripMate — AI 기반 국내·해외 통합 여행 계획 에이전트
+# TripMate: AI 기반 국내·해외 통합 여행 계획 에이전트
 
-TripMate는 사용자의 여행 조건을 이해하고 실제 장소 후보와 이동 경로를 바탕으로 일정을 구성하는 AI 여행 계획 에이전트 MVP입니다.
+TripMate는 사용자의 여행 목적지, 일정, 인원, 예산, 관심사 등을 바탕으로 실제 장소 검색부터 AI 기반 여행 일정 생성, 이동 경로 분석까지 지원하는 웹 기반 여행 계획 에이전트입니다. Google Places API와 Routes API를 통해 실제 장소 및 이동 정보를 확보하고, Google Gemini API를 활용해 사용자 조건에 맞는 날짜별 여행 코스를 구성합니다.
 
-## Repository structure
+![TripMate 서비스 대표 화면](./assets/tripmate-main.png)
 
-- `index.html`: GitHub Pages 프론트엔드 (기존 정적 데모)
-- `backend/main.py`: FastAPI 백엔드
-- `backend/requirements.txt`: Python 의존성
-- `.env.example`: 로컬 환경변수 템플릿 (실제 비밀키는 저장하지 않음)
+---
 
-## MVP architecture
+## 1. 프로젝트 소개
 
-1. Browser UI sends the user's trip request to FastAPI.
-2. FastAPI searches real candidates using Google Places API (New).
-3. Gemini 3.8 Flash selects and arranges only the returned place candidates.
-4. FastAPI calculates consecutive legs using Google Routes API.
-5. The API returns itinerary, place coordinates, and route polylines to the browser.
+### 개발 배경
 
-## Frontend
+여행을 계획할 때는 여행지 검색, 장소 간 이동 경로 확인, 방문 순서 결정, 일정 조정 등 여러 과정을 거쳐야 합니다. 특히 여행 기간과 인원, 예산, 개인 취향에 따라 적절한 장소를 선정하고 효율적인 동선을 구성하는 데 많은 시간과 노력이 필요합니다.
 
-The existing GitHub Pages site remains available at:
+TripMate는 이러한 불편을 줄이기 위해 생성형 AI와 실제 지도 데이터를 결합한 여행 계획 에이전트입니다.
 
-https://hyunsoo-sd.github.io/tripmate-agent/
+사용자가 여행 조건을 입력하면 실제 장소 검색 결과를 바탕으로 AI가 날짜별 여행 일정을 생성하고, 장소 간 이동 경로와 예상 시간을 계산하여 제공합니다.
 
-The current page is still the original demo UI. The next implementation step is connecting its form and results view to the new backend API and rendering a live Google map.
+### 개발 목표
 
-## Backend local setup
+- 사용자 조건을 반영한 개인화된 여행 일정 생성
+- 실제 장소 검색 데이터를 활용한 여행지 추천
+- 장소 간 이동 경로 및 예상 소요 시간 분석
+- 사용자 추가 요청을 반영한 일정 재생성
+- 생성형 AI와 외부 API를 결합한 에이전트 서비스 구현
 
-From the repository root:
+## 2. 서비스 바로가기
 
-```bash
-python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r backend/requirements.txt
+- **웹 서비스:** https://hyunsoo-sd.github.io/tripmate-agent/
+- **GitHub Repository:** https://github.com/hyunsoo-sd/tripmate-agent
+- **Backend API:** https://tripmate-api-ctij.onrender.com
+
+## 3. 주요 기능
+
+### ① 사용자 조건 기반 여행 일정 생성
+
+여행 목적지, 여행 날짜, 인원, 예산, 관심사, 이동 수단 및 추가 요청사항을 입력받아 개인화된 여행 일정을 생성합니다.
+
+### ② 실제 장소 검색
+
+Google Places API (New)를 활용하여 여행지와 관심사에 적합한 실제 장소 후보를 검색합니다. 검색된 장소의 이름, 주소, 위치 정보 등을 일정 생성에 활용합니다.
+
+### ③ Gemini 기반 AI 일정 구성
+
+Google Gemini API가 사용자의 여행 조건과 검색된 장소 후보를 분석하여 날짜별 방문 장소와 여행 코스를 구성합니다.
+
+### ④ 이동 경로 분석
+
+Google Routes API를 활용하여 연속된 방문 장소 간 이동 경로와 예상 이동 시간을 계산합니다.
+
+### ⑤ 지도 기반 일정 시각화
+
+Google Maps JavaScript API를 활용하여 여행 장소와 이동 경로를 지도에 표시하고, 사용자가 일정과 동선을 함께 확인할 수 있도록 합니다.
+
+### ⑥ 사용자 요청 기반 일정 재생성
+
+생성된 일정에 변경사항이 필요한 경우 추가 요청을 입력할 수 있습니다. 기존 여행 조건과 변경 요청을 반영하여 새로운 일정을 생성합니다.
+
+## 4. 기술 스택
+
+| 구분 | 기술 |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python, FastAPI |
+| Generative AI | Google Gemini API |
+| Place Search | Google Places API (New) |
+| Route Analysis | Google Routes API |
+| Map Visualization | Google Maps JavaScript API |
+| Frontend Deployment | GitHub Pages |
+| Backend Deployment | Render |
+| Version Control | GitHub |
+
+## 5. 시스템 작동 구조
+
+TripMate는 사용자 입력부터 실제 장소 검색, AI 일정 생성, 이동 경로 계산 및 결과 제공까지 다음과 같은 과정으로 작동합니다.
+
+1. **사용자 입력:** 여행 목적지, 날짜, 인원, 예산, 관심사 및 이동 수단 입력
+2. **서버 요청:** 프런트엔드에서 FastAPI 백엔드로 여행 조건 전달
+3. **장소 검색:** Google Places API를 통해 실제 장소 후보 검색
+4. **AI 일정 생성:** Gemini API가 사용자 조건과 검색 결과를 바탕으로 일정 구성
+5. **장소 검증:** AI가 생성한 일정의 장소 ID가 실제 검색 후보에 포함되는지 확인
+6. **경로 계산:** Google Routes API를 통해 장소 간 이동 경로 및 예상 시간 조회
+7. **결과 제공:** 여행 일정과 장소 정보, 이동 경로를 웹사이트에 표시
+8. **일정 재생성:** 사용자의 추가 요청을 반영하여 새로운 일정 생성
+
+## 6. 실제 실행 결과
+
+### 실행 조건
+
+- 여행 목적지: 부산
+- 여행 인원: 2명
+- 여행 기간: 3일
+- 입력 예산: 300,000원
+- 여행 테마: 겨울 바다 및 힐링
+
+### 실행 결과 요약
+
+| 항목 | 결과 |
+|---|---:|
+| 장소 검색 후보 | 8곳 |
+| 일정에 포함된 장소 | 7곳 |
+| 경로 조회 구간 | 4개 |
+| 총 이동 예상 시간 | 111분 |
+
+### 날짜별 여행 일정
+
+**DAY 01. 해운대 바다 감성과 디저트 탐방**
+
+- BUSAN BADA SAND - LAND
+- 해운대해수욕장
+
+해리단길 인근 디저트 명소와 해운대해수욕장을 연결하여 먹거리와 겨울 바다 산책을 함께 즐기는 코스를 구성했습니다.
+
+**DAY 02. 도심 탐방과 광안리 해변 뷰**
+
+- 부산광역시
+- 광안리해수욕장
+
+부산 도심 권역을 거쳐 광안리해수욕장으로 이동하며 광안대교 전망과 해변 휴식을 즐기는 코스를 구성했습니다.
+
+**DAY 03. 다대포 해안과 공원 힐링 산책**
+
+- 다대포해수욕장
+- 다대포 해변공원
+- 다대포
+
+다대포의 해안 경관과 공원 산책로, 포구를 연결하여 자연 속에서 여유롭게 여행을 마무리하는 코스를 구성했습니다.
+
+### 실행 결과를 통해 확인한 사항
+
+실제 장소 검색부터 AI 일정 생성, 장소 ID 확인, 이동 경로 조회까지 이어지는 기본 작동 과정을 확인했습니다.
+
+Google Places API를 통해 8개의 장소 후보를 확보하고, 이 중 7곳을 활용하여 3일간의 여행 일정을 생성했습니다. Google Routes API에서는 총 4개 구간의 이동 경로를 조회했으며, 전체 이동 예상 시간은 약 111분으로 나타났습니다.
+
+※ 입력 예산은 일정 생성 시 참고 조건으로 활용되었으며, 실제 장소별 가격을 기반으로 총지출을 자동 검증하는 기능은 구현되지 않았습니다. 영업시간 및 실제 운영 상황도 방문 전에 별도로 확인해야 합니다.
+
+## 7. 검증 기능 및 한계
+
+### 현재 구현된 기능
+
+- 실제 Google Places 검색 결과를 기반으로 장소 후보 확보
+- 장소 ID를 활용한 AI 생성 일정의 후보 일치 여부 확인
+- Google Routes API를 통한 장소 간 이동 경로 조회
+- 사용자 추가 요청을 반영한 일정 재생성
+
+### 현재 한계점
+
+- 실제 장소별 가격을 활용한 총예산 자동 검증 미구현
+- 실시간 영업시간 및 휴무일 확인 기능 미구현
+- 숙박비와 식사비를 포함한 전체 여행 경비 산출 기능 미구현
+- 실시간 교통 상황 및 기상 정보에 따른 일정 자동 조정 미구현
+- 해외 여행 정보 및 현지 교통·환율 데이터 연동 미구현
+
+## 8. 향후 발전 방향
+
+1. **실시간 예산 분석:** 장소별 예상 지출과 교통비 등을 연동하여 전체 여행 예산 계산
+2. **운영 정보 연동:** 영업시간과 휴무일을 반영한 방문 가능 시간대 분석
+3. **다중 에이전트 구조:** 장소 검색, 일정 구성, 이동 경로 분석, 예산 검토 기능의 역할 분리
+4. **사용자 피드백 반영:** 수정 요청과 선호도를 바탕으로 전체 일정 최적화
+5. **국내·해외 여행 확장:** 해외 장소 및 교통, 환율 정보 등을 추가 연동
+
+## 9. 프로젝트 폴더 구성
+
+```text
+tripmate-agent/
+├── index.html
+├── README.md
+└── backend/
+    ├── main.py
+    └── README.md
 ```
 
-Copy `.env.example` to `.env` and set:
+- `index.html`: 사용자 입력 화면, 일정 결과 표시, 지도 시각화
+- `backend/main.py`: FastAPI 서버, 장소 검색, AI 일정 생성 및 이동 경로 계산
+- `README.md`: 프로젝트 소개 및 실행 관련 안내
+- `backend/README.md`: 백엔드 구성 및 실행 관련 안내
 
-- `GEMINI_API_KEY`
-- `GOOGLE_MAPS_API_KEY` (server-side Places/Routes requests)
-- `GOOGLE_MAPS_BROWSER_KEY` (Maps JavaScript API; safe to expose only as a browser key with referrer restrictions)
-- `GEMINI_MODEL=gemini-3.8-flash` (optional override)
+## 10. 프로젝트 의의
 
-Never commit `.env` or paste API keys into public source code.
+TripMate는 생성형 AI의 자연어 처리 및 일정 구성 능력에 실제 장소 검색과 이동 경로 데이터를 결합하여, 사용자의 여행 계획 과정을 통합적으로 지원하는 에이전트 서비스입니다.
 
-Run from the repository root:
+단순히 AI가 여행지를 추천하는 수준을 넘어 외부 API를 통해 실제 장소 후보를 확보하고, 검색 결과를 바탕으로 일정을 생성하며, 이동 경로까지 계산하는 기본적인 에이전트 작동 구조를 구현했습니다.
 
-```bash
-uvicorn backend.main:app --reload
-```
-
-- Health: http://127.0.0.1:8000/health
-- Interactive API docs: http://127.0.0.1:8000/docs
-
-## Deploy backend
-
-For a Render Web Service, connect this repository and configure:
-
-- Root Directory: `backend`
-- Build Command: `pip install -r requirements.txt`
-- Start Command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-
-Add `GEMINI_API_KEY`, `GOOGLE_MAPS_API_KEY`, and optionally `GEMINI_MODEL` under the service's Environment settings.
-
-## Current scope and limitations
-
-The backend scaffold now contains the first API workflow, but it is not yet deployed or connected to the frontend. Real API results will only be available after credentials are configured and the backend is running. The current frontend still uses sample data. Real-time opening hours, bookings, live weather, exchange rates, and guaranteed prices are not part of this MVP.
-
-
-## Deploy backend to Render
-
-The repository includes `render.yaml` for a Render Blueprint deployment.
-
-1. In Render, create a new **Blueprint** and select this GitHub repository.
-2. Render reads `render.yaml` and creates the `tripmate-api` web service.
-3. Enter the secret values for `GEMINI_API_KEY`, `GOOGLE_MAPS_API_KEY`, and `GOOGLE_MAPS_BROWSER_KEY` in the service environment.
-4. After deployment, open `https://YOUR-RENDER-SERVICE.onrender.com/health` and confirm the service responds.
-5. Replace the `API_BASE_URL` placeholder near the top of the script in `index.html` with the deployed Render service URL, then commit the change.
-
-Never commit API keys to this repository. The browser key is visible to website visitors by design, so restrict it by HTTP referrer to the GitHub Pages domain and restrict it to the Maps JavaScript API. Keep the server key restricted to Places API and Routes API.
+향후 예산 분석, 실시간 운영 정보, 사용자 피드백 기반 일정 최적화 기능 등을 추가하여 더욱 현실적이고 유연한 여행 계획 서비스로 발전시키고자 합니다.
